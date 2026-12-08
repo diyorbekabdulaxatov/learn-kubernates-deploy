@@ -8,4 +8,4 @@ resources:
   - ingress.yaml
 images:
   - name: ghcr.io/diyorbekabdulaxatov/go-k8s-lab
-    newTag: 3f75a5f8d844d8b901935699d52f1a1d169365fd
+    newTag: 9b38b3fca99eec536ca742e4eaeb3f985d590c0f
