@@ -6,6 +6,8 @@ resources:
   - secret.yaml
   - deployment.yaml
   - ingress.yaml
+  - prometheusrule.yaml
+  - servicemonitor.yaml
 images:
   - name: ghcr.io/diyorbekabdulaxatov/go-k8s-lab
     newTag: 3635aef76279810e35457a945514efafd3350fb0

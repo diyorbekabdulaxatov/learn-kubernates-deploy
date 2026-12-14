@@ -1,0 +1,14 @@
+# Tells Prometheus: scrape /metrics on every pod behind the go-k8s-lab
+# Service, through the port named "http", every 15 seconds.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: go-k8s-lab
+spec:
+  selector:
+    matchLabels:
+      app: go-k8s-lab
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

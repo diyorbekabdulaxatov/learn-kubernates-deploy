@@ -1,0 +1,42 @@
+# Alerts for go-k8s-lab. Prometheus checks these rules all the time
+# and sends firing alerts to Alertmanager.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: go-k8s-lab
+spec:
+  groups:
+    - name: go-k8s-lab
+      rules:
+        - alert: GoK8sLabDown
+          expr: absent(up{job="go-k8s-lab"} == 1)
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "go-k8s-lab has no healthy pod"
+            description: "Prometheus could not scrape any go-k8s-lab pod for 2 minutes."
+
+        - alert: GoK8sLabHighErrorRate
+          expr: |
+            sum(rate(http_requests_total{job="go-k8s-lab",code=~"5.."}[5m]))
+              /
+            sum(rate(http_requests_total{job="go-k8s-lab"}[5m])) > 0.05
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "go-k8s-lab: more than 5% of requests fail"
+            description: "{{ $value | humanizePercentage }} of requests returned 5xx in the last 5 minutes."
+
+        - alert: GoK8sLabSlow
+          expr: |
+            histogram_quantile(0.95,
+              sum by (le) (rate(http_request_duration_seconds_bucket{job="go-k8s-lab"}[5m]))
+            ) > 0.5
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: "go-k8s-lab is slow"
+            description: "95% of requests take longer than {{ $value }}s."
