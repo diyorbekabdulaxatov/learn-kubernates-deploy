@@ -59,7 +59,7 @@ spec:
             - name: Loki
               type: loki
               uid: loki
-              url: http://loki.logging.svc.cluster.local:3010
+              url: http://loki.logging.svc.cluster.local:3100
               access: proxy
           admin:
             # Created by hand with kubectl, so the password is never in Git.
