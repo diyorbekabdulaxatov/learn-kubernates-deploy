@@ -55,6 +55,12 @@ spec:
                 memory: 64Mi
 
         grafana:
+          additionalDataSources:
+            - name: Loki
+              type: loki
+              uid: loki
+              url: http://loki.logging.svc.cluster.local:3010
+              access: proxy
           admin:
             # Created by hand with kubectl, so the password is never in Git.
             existingSecret: grafana-admin
