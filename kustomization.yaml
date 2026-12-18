@@ -3,7 +3,7 @@ kind: Kustomization
 namespace: go-lab
 resources:
   - configmap.yaml
-  - secret.yaml
+  - sealed-secret.yaml
   - deployment.yaml
   - ingress.yaml
   - prometheusrule.yaml

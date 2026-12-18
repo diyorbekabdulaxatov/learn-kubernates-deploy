@@ -27,7 +27,7 @@ spec:
             - name: API_KEY
               valueFrom:
                 secretKeyRef:
-                  name: go-k8s-lab-secret
+                  name: go-k8s-lab-api-key
                   key: API_KEY
             - name: POD_NAME
               valueFrom:
